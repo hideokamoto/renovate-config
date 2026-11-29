@@ -1,18 +1,154 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate preset for calm repositories: Renovate merges only chore-type dependency updates, and only after every status check passes.",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
   "semanticCommits": "enabled",
   "platformAutomerge": false,
   "packageRules": [
     {
       "description": "Merge chore-type updates (development dependencies, tooling, CI images and actions) once every check is green. semantic-release does not cut a release for chore commits.",
-      "matchPackageNames": ["*"],
+      "matchPackageNames": [
+        "*"
+      ],
       "automerge": true
     },
     {
-      "description": "Runtime dependencies get a fix(deps) commit from config:recommended, and a fix commit makes semantic-release publish a new version, so they stay manual.",
-      "matchDepTypes": ["dependencies", "peerDependencies", "optionalDependencies", "require"],
+      "description": "Every rule below copies a rule from :semanticPrefixFixDepsChoreOthers (part of config:recommended, Renovate 45.4.0) that gives an update a fix(deps) commit. A fix commit makes semantic-release publish a new version, so these updates stay manual.",
+      "matchDepTypes": [
+        "dependencies",
+        "require"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "compile",
+        "provided",
+        "runtime",
+        "system",
+        "import",
+        "parent",
+        "parent-root"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "project.dependencies",
+        "project.optional-dependencies"
+      ],
+      "matchManagers": [
+        "pep621",
+        "poetry"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "dependencies",
+        "extras"
+      ],
+      "matchManagers": [
+        "poetry"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "optionalDependencies",
+        "peerDependencies"
+      ],
+      "matchManagers": [
+        "npm"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "workspace.dependencies"
+      ],
+      "matchManagers": [
+        "cargo"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "project.dependencies"
+      ],
+      "matchManagers": [
+        "pep723"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "replace"
+      ],
+      "matchManagers": [
+        "gomod"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "runtime"
+      ],
+      "matchManagers": [
+        "cpanfile",
+        "gemspec"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "prod"
+      ],
+      "matchManagers": [
+        "mix"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "packages"
+      ],
+      "matchManagers": [
+        "pipenv"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "extra",
+        "install"
+      ],
+      "matchManagers": [
+        "setup-cfg"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "requires"
+      ],
+      "matchManagers": [
+        "conan"
+      ],
+      "automerge": false
+    },
+    {
+      "matchDepTypes": [
+        "deps"
+      ],
+      "matchManagers": [
+        "julia"
+      ],
       "automerge": false
     }
   ]
