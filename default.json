@@ -15,6 +15,13 @@
       "automerge": true
     },
     {
+      "description": "pnpm 12 checks every lockfile entry against a built-in minimumReleaseAge of 1440 minutes (one day) and fails the install with ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION when an entry is newer. Renovate waits the same day before it proposes an npm update, so an update PR does not bring in a version that CI then rejects.",
+      "matchDatasources": [
+        "npm"
+      ],
+      "minimumReleaseAge": "1 day"
+    },
+    {
       "description": "Every rule below copies a rule from :semanticPrefixFixDepsChoreOthers (part of config:recommended, Renovate 45.4.0) that gives an update a fix(deps) commit. A fix commit makes semantic-release publish a new version, so these updates stay manual.",
       "matchDepTypes": [
         "dependencies",
