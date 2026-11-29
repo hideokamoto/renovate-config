@@ -150,6 +150,13 @@
         "julia"
       ],
       "automerge": false
+    },
+    {
+      "description": "Last rule of :semanticPrefixFixDepsChoreOthers: a lockfile-only update gets a chore commit even for a runtime dependency, so it merges like any other chore-type update.",
+      "matchJsonata": [
+        "isLockfileUpdate = true"
+      ],
+      "automerge": true
     }
   ]
 }
