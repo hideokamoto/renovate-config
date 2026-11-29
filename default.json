@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for calm repositories: Renovate merges only chore-type dependency updates, and only after every status check passes.",
+  "extends": ["config:recommended"],
+  "semanticCommits": "enabled",
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Merge chore-type updates (development dependencies, tooling, CI images and actions) once every check is green. semantic-release does not cut a release for chore commits.",
+      "matchPackageNames": ["*"],
+      "automerge": true
+    },
+    {
+      "description": "Runtime dependencies get a fix(deps) commit from config:recommended, and a fix commit makes semantic-release publish a new version, so they stay manual.",
+      "matchDepTypes": ["dependencies", "peerDependencies", "optionalDependencies", "require"],
+      "automerge": false
+    }
+  ]
+}
