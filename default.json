@@ -157,6 +157,13 @@
         "isLockfileUpdate = true"
       ],
       "automerge": true
+    },
+    {
+      "description": "Hold TypeScript below 7. The typescript 7 package ships the native compiler without the JavaScript compiler API, so vite-plugin-dts fails to load it, and typescript-eslint 8 supports TypeScript below 6.1 only. Lift this once those tools support TypeScript 7.",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<7"
     }
   ]
 }
